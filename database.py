@@ -31,7 +31,6 @@ class Database:
         """, (avg_grade, desired_avg, student_id))
         self.conn.commit()
 
-    # commit: метод видалення запису
     def delete_student(self, student_id):
         self.cursor.execute("DELETE FROM students WHERE id=?", (student_id,))
         self.conn.commit()
