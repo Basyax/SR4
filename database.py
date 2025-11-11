@@ -6,7 +6,6 @@ class Database:
         self.cursor = self.conn.cursor()
         self.create_table()
 
-    # commit: створення таблиці, якщо її немає
     def create_table(self):
         self.cursor.execute("""
             CREATE TABLE IF NOT EXISTS students (
@@ -19,7 +18,6 @@ class Database:
         """)
         self.conn.commit()
 
-    # commit: метод додавання запису
     def insert_student(self, pib, grp, avg_grade, desired_avg):
         self.cursor.execute("""
             INSERT INTO students (pib, grp, avg_grade, desired_avg)
