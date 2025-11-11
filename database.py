@@ -25,7 +25,6 @@ class Database:
         """, (pib, grp, avg_grade, desired_avg))
         self.conn.commit()
 
-    # commit: метод оновлення запису
     def update_student(self, student_id, avg_grade, desired_avg):
         self.cursor.execute("""
             UPDATE students SET avg_grade=?, desired_avg=? WHERE id=?
