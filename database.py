@@ -35,7 +35,6 @@ class Database:
         self.cursor.execute("DELETE FROM students WHERE id=?", (student_id,))
         self.conn.commit()
 
-    # commit: перегляд усіх записів
     def fetch_all(self):
         self.cursor.execute("SELECT * FROM students")
         return self.cursor.fetchall()
